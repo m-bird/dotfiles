@@ -67,7 +67,8 @@ backup_conflicts() {
     "$HOME/.config/git/ignore" \
     "$HOME/.config/git/ghq.config" \
     "$HOME/.config/tmux/tmux.conf" \
-    "$HOME/.config/nvim/init.vim"
+    "$HOME/.config/nvim/init.vim" \
+    "$HOME/.config/herdr/config.toml"
   do
     backup_file "$file"
   done

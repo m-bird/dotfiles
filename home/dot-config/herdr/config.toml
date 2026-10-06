@@ -1,0 +1,98 @@
+onboarding = false
+# herdr configuration
+# Generated from ~/tmux.conf conventions.
+#
+# Mapping policy:
+# - tmux window ~= herdr tab
+# - tmux pane   ~= herdr pane
+# - Keep Ctrl-s as the Herdr prefix.
+
+[theme]
+name = "solarized"
+
+[terminal]
+# Follow the focused/source pane cwd when creating new panes, tabs, and workspaces.
+new_cwd = "follow"
+
+# New pane shells were starting as non-login zsh, so PATH setup that lives only
+# in .zprofile (brew shellenv, hence starship/brew binaries) never ran.
+# Force login shells for new panes so .zprofile is sourced.
+shell_mode = "login"
+
+[keys]
+# tmux-compatible prefix from ~/tmux.conf.
+prefix = "ctrl+s"
+
+# Basic session/config actions.
+detach = "prefix+ctrl+d"
+reload_config = "prefix+ctrl+r"
+help = "prefix+?"
+
+# tmux `new-window` equivalent.
+new_tab = "prefix+ctrl+c"
+
+# tmux `next-window` / `previous-window` equivalents.
+next_tab = "prefix+ctrl+n"
+previous_tab = "prefix+ctrl+p"
+switch_tab = "prefix+1..9"
+
+# tmux vi-like pane focus.
+focus_pane_left = "prefix+h"
+focus_pane_down = "prefix+j"
+focus_pane_up = "prefix+k"
+focus_pane_right = "prefix+l"
+
+# tmux split-window equivalents.
+# tmux: `|` = horizontal split into left/right panes.
+# tmux: `/` = vertical split into upper/lower panes.
+#
+# Herdr names these by divider orientation:
+# - split_vertical creates left/right panes.
+# - split_horizontal creates upper/lower panes.
+#
+# Herdr 0.7.3 does not accept `prefix+pipe` as a keybinding, so use the
+# Herdr-native stable binding for left/right split.
+split_vertical = "prefix+v"
+split_horizontal = "prefix+slash"
+
+# Herdr resize uses a resize mode rather than direct tmux-style resize bindings.
+resize_mode = "prefix+r"
+
+# Other useful Herdr-native actions kept close to defaults.
+workspace_picker = "prefix+w"
+goto = "prefix+g"
+new_workspace = "prefix+shift+n"
+rename_workspace = "prefix+shift+w"
+close_workspace = "prefix+shift+d"
+rename_tab = "prefix+shift+t"
+close_tab = "prefix+shift+x"
+rename_pane = "prefix+shift+p"
+close_pane = "prefix+x"
+zoom = "prefix+z"
+toggle_sidebar = "prefix+s"
+edit_scrollback = "prefix+e"
+
+# Navigate-mode movement. These are intentionally un-prefixed because they only
+# apply while Herdr's navigate mode is active.
+navigate_pane_left = "h"
+navigate_pane_down = "j"
+navigate_pane_up = "k"
+navigate_pane_right = "l"
+
+[ui]
+mouse_capture = true
+pane_borders = true
+pane_gaps = true
+hide_tab_bar_when_single_tab = false
+confirm_close = true
+prompt_new_tab_name = false
+
+agent_panel_sort = "spaces"
+[ui.toast]
+delivery = "herdr"
+delay_seconds = 1
+
+[experimental]
+# Keep this off unless you explicitly want persistent pane screen history across
+# full Herdr server restarts.
+pane_history = false
