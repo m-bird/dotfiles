@@ -63,3 +63,4 @@ sh ~/.dotfiles/scripts/doctor.sh
 - `home/dot-config/zsh/` → `~/.config/zsh/`
 - `home/dot-config/tmux/` → `~/.config/tmux/`
 - `home/dot-config/nvim/` → `~/.config/nvim/`
+- `home/dot-config/herdr/config.toml` → `~/.config/herdr/config.toml`（`session.json`・`*.log`・`*.sock` などの実行時ファイルは管理しない）

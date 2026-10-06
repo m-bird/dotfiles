@@ -17,7 +17,8 @@
 │       ├── zsh/            → ~/.config/zsh/
 │       │   └── lib/brew.zsh → ~/.config/zsh/lib/brew.zsh
 │       ├── tmux/           → ~/.config/tmux/
-│       └── nvim/           → ~/.config/nvim/
+│       ├── nvim/           → ~/.config/nvim/
+│       └── herdr/          → ~/.config/herdr/（config.toml のみ）
 ├── scripts/
 │   ├── lib.sh              ← 共通のシェル関数（stow_version_ok）
 │   ├── doctor.sh           ← 状態確認

@@ -49,7 +49,8 @@ check_broken_links() {
     "$HOME/.config/zsh" \
     "$HOME/.config/git" \
     "$HOME/.config/tmux" \
-    "$HOME/.config/nvim"
+    "$HOME/.config/nvim" \
+    "$HOME/.config/herdr"
   do
     [ -d "$dir" ] || continue
 
@@ -116,7 +117,9 @@ check_nvim() {
 }
 
 check_secret_scan() {
-  pattern='ghp_|password[[:space:]]*=|api[_-]?key[[:space:]]*=|access[-_.]?token|secret[[:space:]]*='
+  # `ghp[_]` is written as a character class so this file does not match its own
+  # pattern (and the push guard's secret scan); the regex meaning is unchanged.
+  pattern='ghp[_]|password[[:space:]]*=|api[_-]?key[[:space:]]*=|access[-_.]?token|secret[[:space:]]*='
 
   set -- "$REPO_DIR/home" "$REPO_DIR/docs" "$REPO_DIR/packages" \
     "$REPO_DIR/scripts" "$REPO_DIR/install.sh" "$REPO_DIR/README.md"
@@ -164,7 +167,8 @@ main() {
     "$HOME/.config/git/ignore" \
     "$HOME/.config/git/ghq.config" \
     "$HOME/.config/tmux/tmux.conf" \
-    "$HOME/.config/nvim/init.vim"
+    "$HOME/.config/nvim/init.vim" \
+    "$HOME/.config/herdr/config.toml"
   do
     check_symlink "$file"
   done
