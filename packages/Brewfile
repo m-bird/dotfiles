@@ -1,6 +1,7 @@
 # Public core CLI tools for macOS / Linux (Homebrew)
 brew "stow"
 brew "git"
+brew "git-delta"
 brew "gh"
 brew "ghq"
 brew "zsh"
