@@ -1,9 +1,11 @@
 [include]
 	path = ~/.config/git/ghq.config
 	path = ~/.config/git/config.local
+	path = ~/.config/delta/catppuccin.gitconfig
 
 [merge]
 	ff = false
+	conflictStyle = zdiff3
 
 [pull]
 	rebase = true
@@ -16,3 +18,8 @@
 	diffFilter = delta --color-only
 [delta]
 	navigate = true
+	side-by-side = true
+	line-numbers = true
+	features = catppuccin-mocha
+[diff]
+	colorMoved = default

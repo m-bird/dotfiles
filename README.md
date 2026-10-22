@@ -64,3 +64,4 @@ sh ~/.dotfiles/scripts/doctor.sh
 - `home/dot-config/tmux/` → `~/.config/tmux/`
 - `home/dot-config/nvim/` → `~/.config/nvim/`
 - `home/dot-config/herdr/config.toml` → `~/.config/herdr/config.toml`（`session.json`・`*.log`・`*.sock` などの実行時ファイルは管理しない）
+- `home/dot-config/delta/catppuccin.gitconfig` → `~/.config/delta/catppuccin.gitconfig`（[catppuccin/delta](https://github.com/catppuccin/delta) の MIT ライセンスのファイルを、ライセンス表示付きでそのまま取り込んだもの）
