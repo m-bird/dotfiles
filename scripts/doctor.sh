@@ -22,7 +22,9 @@ info() {
 check_symlink() {
   file=$1
 
-  if [ -L "$file" ]; then
+  if [ -L "$file" ] && [ ! -e "$file" ]; then
+    warn "broken symlink: $file -> $(readlink "$file")"
+  elif [ -L "$file" ]; then
     ok "symlink: $file -> $(readlink "$file")"
   elif [ -e "$file" ]; then
     warn "regular file: $file"
@@ -54,11 +56,14 @@ check_broken_links() {
   do
     [ -d "$dir" ] || continue
 
-    find "$dir" -maxdepth 5 -type l | while IFS= read -r link; do
-      if [ ! -e "$link" ]; then
-        warn "broken symlink: $link"
-      fi
-    done
+    # パイプの右側はサブシェルになり warn の STATUS=1 が親に伝わらないので、
+    # 結果を変数に受けてからリダイレクトで回す（POSIX sh ではこれが現在のシェルで実行される）
+    broken=$(find "$dir" -maxdepth 5 -type l ! -exec test -e {} \; -print)
+    while IFS= read -r link; do
+      if [ -n "$link" ]; then warn "broken symlink: $link"; fi
+    done <<EOF
+$broken
+EOF
   done
 }
 
